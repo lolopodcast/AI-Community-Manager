@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>里民通 / 里長通 產品討論 — 5/26 會議紀要</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #004030;
+    --green-mid: #005A42;
+    --gold: #D8C3A5;
+    --gold-dark: #C9A24A;
+    --blue: #1E5F7A;
+    --orange: #C97B2E;
+    --bg-cream: #F4F1EA;
+    --bg-paper: #FAFAF7;
+    --text: #2A2A2A;
+    --text-muted: #666;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: linear-gradient(180deg, #EDE8DD 0%, #E8E0D0 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-top: 64px;
+  }
+
+  /* ============ TOP NAV ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 64px;
+    background: rgba(0, 64, 48, 0.97);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  .nav-brand {
+    color: var(--gold);
+    font-family: 'Merriweather', 'Noto Serif TC', serif;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-right: 32px;
+    white-space: nowrap;
+  }
+  .nav-brand span { color: #fff; opacity: 0.85; font-weight: 400; font-size: 12px; margin-left: 8px;}
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+  }
+  .nav-link:hover {
+    background: rgba(216, 195, 165, 0.15);
+    color: var(--gold);
+  }
+  .nav-link.active {
+    background: var(--gold);
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  .nav-actions { display: flex; gap: 8px; margin-left: 12px;}
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .nav-btn:hover {
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  /* ============ MAIN CONTAINER ============ */
+  .container {
+    max-width: 880px;
+    margin: 24px auto;
+    padding: 0 16px;
+  }
+
+  .canvas-wrap {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ============ SVG CONTAINER & INTERACTIVITY ============ */
+  .svg-host {
+    width: 100%;
+    display: block;
+    position: relative;
+  }
+  .svg-host svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Make module blocks hoverable via JS-added classes */
+  .svg-host svg .hover-target {
+    cursor: pointer;
+    transition: filter 0.25s ease, transform 0.25s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .svg-host svg .hover-target:hover {
+    filter: drop-shadow(0 6px 16px rgba(0, 64, 48, 0.35)) brightness(1.03);
+  }
+
+  /* Section dim effect when one is focused */
+  .svg-host.has-focus .section { opacity: 0.25; transition: opacity 0.4s; }
+  .svg-host.has-focus .section.focused { opacity: 1; }
+
+  /* ============ FLOATING TOOLBAR ============ */
+  .toolbar {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 90;
+  }
+  .tool-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green-deep);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-btn:hover {
+    transform: translateY(-2px);
+    background: var(--gold);
+    color: var(--green-deep);
+  }
+
+  /* ============ DETAIL PANEL ============ */
+  .detail-panel {
+    position: fixed;
+    right: -480px;
+    top: 64px;
+    bottom: 0;
+    width: 460px;
+    max-width: 90vw;
+    background: var(--bg-paper);
+    box-shadow: -8px 0 32px rgba(0,0,0,0.2);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 95;
+    overflow-y: auto;
+    padding: 32px 28px;
+  }
+  .detail-panel.open { right: 0; }
+
+  .detail-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: all 0.2s;
+  }
+  .detail-close:hover { background: var(--bg-cream); color: var(--green-deep); }
+
+  .detail-eyebrow {
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .detail-title {
+    font-family: 'Merriweather', 'Noto Serif TC', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .detail-subtitle {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 13px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .detail-body { font-size: 14px; line-height: 1.7; color: #333; }
+  .detail-body h4 {
+    color: var(--green-deep);
+    font-size: 15px;
+    margin: 20px 0 8px;
+    font-weight: 700;
+  }
+  .detail-body ul { padding-left: 20px; margin: 8px 0; }
+  .detail-body li { margin-bottom: 6px; }
+  .detail-body .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--bg-cream);
+    color: var(--green-deep);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .detail-body .alert {
+    background: #FBE4E4;
+    color: #9A3A3A;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    margin: 10px 0;
+    border-left: 3px solid #9A3A3A;
+  }
+  .detail-body .insight {
+    background: rgba(0, 64, 48, 0.06);
+    padding: 12px 16px;
+    border-radius: 6px;
+    border-left: 3px solid var(--green-deep);
+    font-size: 13px;
+    margin: 10px 0;
+  }
+
+  /* ============ KEYBOARD HINT ============ */
+  .key-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: rgba(0, 64, 48, 0.95);
+    color: var(--gold);
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+    z-index: 80;
+    border: 1px solid var(--gold);
+  }
+  .key-hint.show { opacity: 1; }
+  .key-hint kbd {
+    background: var(--gold);
+    color: var(--green-deep);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 2px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer .sep { margin: 0 8px; opacity: 0.5; }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 768px) {
+    .nav { padding: 0 12px; }
+    .nav-brand { font-size: 13px; margin-right: 12px;}
+    .nav-brand span { display: none; }
+    .nav-link { padding: 6px 9px; font-size: 11.5px;}
+    .nav-actions { display: none; }
+    .container { margin: 12px auto; padding: 0 8px;}
+    .toolbar { right: 12px; bottom: 12px;}
+    .tool-btn { width: 42px; height: 42px; font-size: 16px;}
+    .detail-panel { width: 100%; right: -100%; padding: 28px 20px;}
+  }
+
+  /* Print */
+  @media print {
+    .nav, .toolbar, .key-hint, .detail-panel { display: none !important; }
+    body { padding-top: 0; background: white;}
+    .container { margin: 0; max-width: 100%;}
+    .canvas-wrap { box-shadow: none; border-radius: 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="nav">
+  <div class="nav-brand">里民通 / 里長通 <span>5/26 會議紀要</span></div>
+  <div class="nav-links">
+    <button class="nav-link" data-target="section-positioning">核心定位</button>
+    <button class="nav-link" data-target="section-modules">六大模組</button>
+    <button class="nav-link" data-target="section-pricing">定價模式</button>
+    <button class="nav-link" data-target="section-backend">待完成任務</button>
+    <button class="nav-link" data-target="section-visit">拜訪 SOP</button>
+    <button class="nav-link" data-target="section-tiein">產品串接</button>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" id="btn-print">列印 / PDF</button>
+    <button class="nav-btn" id="btn-toggle-focus">聚焦模式</button>
+  </div>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<div class="container">
+  <div class="canvas-wrap">
+    <div class="svg-host" id="svgHost"><!-- SVG_INJECT_HERE --></div>
+  </div>
+</div>
+
+<!-- ============ DETAIL PANEL ============ -->
+<aside class="detail-panel" id="detailPanel">
+  <button class="detail-close" id="detailClose" aria-label="關閉">×</button>
+  <div class="detail-eyebrow" id="detailEyebrow">DETAIL</div>
+  <h2 class="detail-title" id="detailTitle">標題</h2>
+  <p class="detail-subtitle" id="detailSubtitle">English subtitle</p>
+  <div class="detail-body" id="detailBody"></div>
+</aside>
+
+<!-- ============ TOOLBAR ============ -->
+<div class="toolbar">
+  <button class="tool-btn" id="btnTop" title="回到頂部">↑</button>
+  <button class="tool-btn" id="btnHelp" title="顯示快捷鍵">?</button>
+</div>
+
+<!-- ============ KEY HINT ============ -->
+<div class="key-hint" id="keyHint">
+  <kbd>↑</kbd><kbd>↓</kbd> 切換區塊 &nbsp;·&nbsp; <kbd>F</kbd> 聚焦模式 &nbsp;·&nbsp; <kbd>Esc</kbd> 關閉面板
+</div>
+
+<footer>
+  Prepared by Prof. Shihmin Lo
+  <span class="sep">·</span> NCNU IBS
+  <span class="sep">·</span> EMI Strategic Workshop
+  <span class="sep">·</span> 2026 / 05 / 26
+</footer>
+
+<!-- =================================================================== -->
+<!-- SCRIPTS                                                               -->
+<!-- =================================================================== -->
+<script>
+// ============ DETAIL CONTENT (per section / module) ============
+const DETAILS = {
+  'section-positioning': {
+    eyebrow: 'CORE POSITIONING',
+    title: '核心定位主軸',
+    subtitle: 'Core Positioning Axis — TSMC 風格 → VISA 品牌',
+    html: `
+      <div class="insight">把「早安圖」當成 TSMC 級的品牌資產來經營 — 一致風格 × 固定主角 × 高頻曝光 = VISA 級識別力。</div>
+      <h4>四階段邏輯鏈</h4>
+      <ul>
+        <li><strong>TSMC 統一風格</strong> — 以世界級製造業的品牌一致性為參照</li>
+        <li><strong>早安圖固定主角</strong> — 反覆出現的視覺主體建立記憶點</li>
+        <li><strong>可識別度 ↑</strong> — 高頻 × 一致 = 累積品牌資產</li>
+        <li><strong>品牌 = VISA</strong> — 達到「看到就懂」的卡片級辨識力</li>
+      </ul>
+      <h4>VISA 品牌四構面</h4>
+      <ul>
+        <li><span class="tag">V</span> <strong>Value 價值</strong> — 提供的核心效益</li>
+        <li><span class="tag">I</span> <strong>Identifying 識別</strong> — 視覺辨認度</li>
+        <li><span class="tag">S</span> <strong>Signaling 訊號</strong> — 傳遞地位 / 品味</li>
+        <li><span class="tag">A</span> <strong>Affiliation 歸屬</strong> — 社群認同感</li>
+      </ul>`
+  },
+  'section-modules': {
+    eyebrow: 'PRODUCT MODULES',
+    title: '產品功能六大模組',
+    subtitle: 'Six Product Modules — 從素材到角色的完整功能群',
+    html: `
+      <h4>六大模組總覽</h4>
+      <ul>
+        <li><strong>1. 自訂宣傳圖</strong> — 圖庫、政績懶人包、文疊圖／文繞圖</li>
+        <li><strong>2. 簡報範例樣板</strong> — 拜訪流程套件 a→b→c→d</li>
+        <li><strong>3. 社區店家管理</strong> — 用語從「商家」改為「社區店家」</li>
+        <li><strong>4. 早安圖</strong> — 大頭去背 + 上下左右版面變化</li>
+        <li><strong>5. 需求 = 定價模式 / 客製化</strong> — 分群、內部通訊、AI 客服</li>
+        <li><strong>6. 擬人化角色</strong> — 數位里幹事 / 小幫手 / 小秘書</li>
+      </ul>
+      <div class="insight">點擊各個模組卡片可查看細節。模組 2 的「現場 1~2 小時」直接接續到底下「拜訪 SOP」流程。</div>`
+  },
+  'mod-1': {
+    eyebrow: 'MODULE 1',
+    title: '自訂宣傳圖',
+    subtitle: 'Custom Promotional Graphics',
+    html: `
+      <h4>核心要點</h4>
+      <ul>
+        <li>圖庫 →「<strong>必須有感</strong>」(預設) — 不必多但精</li>
+        <li>政績懶人包：可改成「<strong>文疊圖</strong>」/「<strong>文繞圖</strong>」(目前只看到圖文分開)</li>
+        <li>缺「<strong>工程師版本</strong>」？— 給予專業使用者更高自由度</li>
+        <li>30 張圖 × 2 倍容量 — 帶來「<strong>尊榮感</strong>」</li>
+      </ul>
+      <div class="insight">關鍵字：<strong>有感</strong>、<strong>尊榮感</strong>。產品包不是越多越好，而是讓客戶覺得「值得擁有」。</div>`
+  },
+  'mod-2': {
+    eyebrow: 'MODULE 2',
+    title: '簡報範例樣板',
+    subtitle: 'Presentation Templates — Visit Workflow Kit',
+    html: `
+      <h4>拜訪流程套件 (4 步驟)</h4>
+      <ul>
+        <li><span class="tag">a</span> <strong>設計素材</strong>：我作的 SVG 圖 + 妳作的海報</li>
+        <li><span class="tag">b</span> <strong>破冰接觸</strong>：LINE 聯繫 5 分鐘</li>
+        <li><span class="tag">c</span> <strong>預約拜訪</strong>：約客戶見面</li>
+        <li><span class="tag">d</span> <strong>現場深談</strong>：1~2 小時 → 進入拜訪 SOP</li>
+      </ul>
+      <div class="insight">這四個步驟形成<strong>客戶觸達漏斗</strong>：素材吸引 → LINE 試水 → 預約 → 現場深度訪談。底下「拜訪 SOP」是 d 的展開細節。</div>`
+  },
+  'mod-3': {
+    eyebrow: 'MODULE 3',
+    title: '社區店家管理',
+    subtitle: 'Community Store Management',
+    html: `
+      <h4>用語修訂</h4>
+      <ul>
+        <li>原本的「商家」改為「<strong>社區店家</strong>」</li>
+        <li>更貼近里民通／里長通的<strong>地方性</strong>定位</li>
+      </ul>
+      <div class="insight">用語的修改不只是文字遊戲 — 是定義產品<strong>市場邊界</strong>的關鍵。「社區店家」明確鎖定<strong>里範圍內的微型商業</strong>。</div>`
+  },
+  'mod-4': {
+    eyebrow: 'MODULE 4',
+    title: '早安圖',
+    subtitle: 'Greeting Cards',
+    html: `
+      <h4>製作要點</h4>
+      <ul>
+        <li><strong>大頭去背</strong> — 可彈性合成到不同背景</li>
+        <li><strong>上下左右</strong> — 版面變化與構圖多樣性</li>
+      </ul>
+      <div class="insight">早安圖是品牌定位的<strong>主視覺載體</strong> — 連結到核心定位主軸的「固定主角」概念。每天高頻曝光，是建立 VISA 級識別力的關鍵媒介。</div>`
+  },
+  'mod-5': {
+    eyebrow: 'MODULE 5',
+    title: '需求 = 定價模式 / 客製化',
+    subtitle: 'Requirements: Pricing &amp; Customization',
+    html: `
+      <h4>三大需求類型</h4>
+      <ul>
+        <li><strong>分群 (後台貼標)</strong> — Segmentation by Backend Tagging</li>
+        <li><strong>內部通訊</strong> — Internal Messaging</li>
+        <li><strong>機器人 (AI 客服)</strong> — AI Agent</li>
+      </ul>
+      <div class="alert">⚠ <strong>AI 客服比較不可控</strong> — 需評估風險、準備備援機制</div>
+      <div class="insight">這個模組直接<strong>連動到右側「里長通待完成任務」流程</strong>。客戶需求類型決定了後台要開啟哪些設定模組。</div>`
+  },
+  'mod-6': {
+    eyebrow: 'MODULE 6',
+    title: '擬人化角色',
+    subtitle: 'Persona Character (Mascot)',
+    html: `
+      <h4>命名候選方案</h4>
+      <ul>
+        <li><strong>數位里幹事</strong>？— 強調職能定位</li>
+        <li><strong>小幫手</strong>？— 親切、低門檻</li>
+        <li><strong>小秘書</strong>？— 有專業助理感</li>
+      </ul>
+      <div class="insight">擬人化角色是品牌「<strong>固定主角</strong>」的具象化 — 連結回核心定位主軸。命名選擇會決定後續品牌人格、語氣、互動模式。</div>`
+  },
+  'section-pricing': {
+    eyebrow: 'PRICING MODEL',
+    title: '中段補充：定價模式',
+    subtitle: 'Pricing Model — Bridge between Modules &amp; Backend',
+    html: `
+      <h4>三大定價支柱</h4>
+      <ul>
+        <li><strong>LINE@ 官帳加入</strong> → 再確認 (關鍵字) — Onboarding via Keywords</li>
+        <li><strong>額度 → 里民數</strong> — 加好友 × 1,000 為一單位</li>
+        <li><strong>客製化</strong> — 依需求加價</li>
+      </ul>
+      <div class="insight">這個區塊是<strong>橋接模組 5 (需求) 與待完成任務 (定價模式)</strong> 的關鍵環節。把「需求類型」轉換成「可計價的單位」。</div>`
+  },
+  'section-backend': {
+    eyebrow: 'BACKEND SETUP',
+    title: '里長通待完成任務',
+    subtitle: 'Lichangton Pending Tasks — 4 Items',
+    html: `
+      <h4>四步驟設定流程</h4>
+      <ul>
+        <li><strong>1. 定價模式</strong> (vs. 成本結構) — <span class="tag">ESTIMATE</span></li>
+        <li><strong>2. 政治人物清單</strong> (資料庫建檔) — <span class="tag">CHECK</span></li>
+        <li><strong>3. 安裝</strong> (武器組合 / 試看看) — <span class="tag">PREPARATION</span></li>
+        <li><strong>4. 預設競爭</strong> = 模仿 / 替代 — <span class="tag">建立障礙</span></li>
+      </ul>
+      <div class="insight">第 4 步「預設競爭 = 模仿 / 替代」很有意思 — 在後台預先設定好<strong>競爭對手會如何抄襲</strong>，並建立反制機制。這是<strong>策略護城河思維</strong>。</div>`
+  },
+  'section-visit': {
+    eyebrow: 'VISIT WORKFLOW',
+    title: '拜訪 SOP — 焦點訪談流程',
+    subtitle: 'Visit Workflow — Focus Interview Method',
+    html: `
+      <h4>四步驟拜訪流程</h4>
+      <ul>
+        <li><strong>1. 先不設定他一定要接受里長通</strong> → 焦點訪談 first<br><em>放下推銷心態，先建立信任</em></li>
+        <li><strong>2. 觀察他、理解他</strong> → JTBD → Persona → 痛點 Pains / 爽點 Gains → 使用者旅程<br><em>建立完整客戶理解模型</em></li>
+        <li><strong>3. 趁虛而上 (重點介紹)</strong> → 簡單、可靠 / 塑造印象<br><em>找到最佳時機切入</em></li>
+        <li><strong>4. 建立後續關係</strong> (二度拜訪)<br><em>長期經營勝過一次成交</em></li>
+      </ul>
+      <h4>步驟 2 的客戶理解漏斗</h4>
+      <ul>
+        <li><strong>JTBD</strong> (Jobs to be Done) — 客戶想完成的工作</li>
+        <li><strong>Persona</strong> — 人物誌</li>
+        <li><strong>Pains / Gains</strong> — 痛點與爽點</li>
+        <li><strong>User Journey</strong> — 使用者旅程</li>
+      </ul>
+      <div class="insight">這套 SOP 對應到模組 2 的 d 步驟「現場 1~2 小時」。<strong>不是賣產品，是先成為客戶的觀察者</strong>。</div>`
+  },
+  'section-tiein': {
+    eyebrow: 'PRODUCT TIE-IN',
+    title: '里長通 ⇆ 里民通',
+    subtitle: 'Two-Sided Product Architecture',
+    html: `
+      <h4>雙產品定位</h4>
+      <ul>
+        <li><strong>里長通 (Lichangton)</strong> — 後台 / B2C-Lite，給里長使用的管理工具</li>
+        <li><strong>里民通 (Liminton)</strong> — 前台 / Resident-facing，給里民使用的服務介面</li>
+      </ul>
+      <div class="insight">這是典型的<strong>雙邊平台架構</strong>。里長透過後台管理→推送到里民介面→里民互動產生數據→回流到里長後台。色彩上<strong>深綠 (專業) 對映 暖金 (親民)</strong>，視覺也呼應功能定位。</div>`
+  }
+};
+
+// ============ MODULE COORDINATES (for click hit-testing) ============
+// These match the SVG group transforms
+const MODULE_REGIONS = [
+  { id: 'mod-1', y1: 645, y2: 783, x1: 60, x2: 740 },
+  { id: 'mod-2', y1: 798, y2: 958, x1: 60, x2: 740 },
+  { id: 'mod-3', y1: 973, y2: 1048, x1: 60, x2: 740 },
+  { id: 'mod-4', y1: 1063, y2: 1147, x1: 60, x2: 740 },
+  { id: 'mod-5', y1: 1162, y2: 1282, x1: 60, x2: 740 },
+  { id: 'mod-6', y1: 1297, y2: 1389, x1: 60, x2: 740 }
+];
+
+// ============ INJECT SVG ============
+const SVG_RAW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 2480" font-family="'Helvetica Neue', 'Microsoft JhengHei', 'PingFang TC', sans-serif">
+  <!-- =================================================================== -->
+  <!-- DEFS                                                                  -->
+  <!-- =================================================================== -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAFAF7"/>
+      <stop offset="100%" stop-color="#F4F1EA"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#003025"/>
+      <stop offset="100%" stop-color="#004030"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D8C3A5"/>
+      <stop offset="100%" stop-color="#C9B391"/>
+    </linearGradient>
+    <linearGradient id="visaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#004030"/>
+      <stop offset="100%" stop-color="#005A42"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAF8F2"/>
+    </linearGradient>
+    <linearGradient id="backendGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E5F7A"/>
+      <stop offset="100%" stop-color="#0F4860"/>
+    </linearGradient>
+    <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C97B2E"/>
+      <stop offset="100%" stop-color="#A86420"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="strongShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="3" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#004030"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C9A24A"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1E5F7A"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C97B2E"/>
+    </marker>
+  </defs>
+
+  <!-- BG -->
+  <rect width="800" height="2480" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="6" height="2480" fill="#004030"/>
+  <rect x="794" y="0" width="6" height="2480" fill="#D8C3A5"/>
+
+  <!-- =================================================================== -->
+  <!-- HEADER (y: 0–180)                                                     -->
+  <!-- =================================================================== -->
+  <rect x="6" y="0" width="788" height="180" fill="url(#headerGrad)"/>
+  <rect x="40" y="160" width="720" height="2" fill="#D8C3A5"/>
+  <text x="40" y="38" font-size="11" fill="#D8C3A5" letter-spacing="2" font-weight="600">
+    MEETING NOTES · 會議紀要
+  </text>
+  <text x="40" y="58" font-size="13" fill="#FFFFFF" opacity="0.75" letter-spacing="1">
+    2026 / 05 / 26  ·  10:30 – 12:15  ·  Vicki &amp; Dora
+  </text>
+  <text x="40" y="105" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="2">
+    里民通 / 里長通 產品討論
+  </text>
+  <text x="40" y="135" font-size="15" fill="#D8C3A5" font-style="italic" letter-spacing="1">
+    Liminton / Lichangton — Product Strategy Workshop
+  </text>
+  <g transform="translate(720, 50)">
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#D8C3A5" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#D8C3A5" stroke-width="1" opacity="0.4"/>
+    <circle cx="0" cy="0" r="6" fill="#D8C3A5"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 1: CORE POSITIONING (y: 200–540)                              -->
+  <!-- =================================================================== -->
+  <g id="section-positioning" class="section interactive">
+    <rect x="40" y="210" width="6" height="30" fill="#004030"/>
+    <text x="56" y="232" font-size="18" font-weight="800" fill="#004030">核心定位主軸</text>
+    <text x="56" y="250" font-size="11" fill="#666" font-style="italic" letter-spacing="0.5">Core Positioning Axis</text>
+
+    <!-- Flow chain boxes (unchanged — already proper margins) -->
+    <g transform="translate(60, 280)">
+      <rect width="150" height="70" rx="8" fill="url(#cardGrad)" stroke="#004030" stroke-width="2" filter="url(#softShadow)"/>
+      <text x="75" y="28" font-size="13" font-weight="700" fill="#004030" text-anchor="middle">TSMC 統一風格</text>
+      <text x="75" y="46" font-size="10" fill="#888" text-anchor="middle" font-style="italic">Unified Style</text>
+      <text x="75" y="60" font-size="9" fill="#666" text-anchor="middle">(品牌一致性參照)</text>
+    </g>
+    <line x1="218" y1="315" x2="248" y2="315" stroke="#004030" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <g transform="translate(255, 280)">
+      <rect width="150" height="70" rx="8" fill="url(#cardGrad)" stroke="#004030" stroke-width="2" filter="url(#softShadow)"/>
+      <text x="75" y="28" font-size="13" font-weight="700" fill="#004030" text-anchor="middle">早安圖固定主角</text>
+      <text x="75" y="46" font-size="10" fill="#888" text-anchor="middle" font-style="italic">Recurring Characters</text>
+      <text x="75" y="60" font-size="9" fill="#666" text-anchor="middle">(Greeting Cards)</text>
+    </g>
+    <line x1="413" y1="315" x2="443" y2="315" stroke="#004030" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <g transform="translate(450, 280)">
+      <rect width="140" height="70" rx="8" fill="url(#cardGrad)" stroke="#004030" stroke-width="2" filter="url(#softShadow)"/>
+      <text x="70" y="28" font-size="13" font-weight="700" fill="#004030" text-anchor="middle">可識別度 ↑</text>
+      <text x="70" y="46" font-size="10" fill="#888" text-anchor="middle" font-style="italic">Recognizability</text>
+      <text x="70" y="60" font-size="9" fill="#666" text-anchor="middle">(品牌資產積累)</text>
+    </g>
+    <line x1="598" y1="315" x2="628" y2="315" stroke="#C9A24A" stroke-width="2.5" marker-end="url(#arrowGold)"/>
+
+    <g transform="translate(635, 270)">
+      <rect width="120" height="90" rx="8" fill="url(#goldGrad)" stroke="#A88A4F" stroke-width="2" filter="url(#strongShadow)"/>
+      <text x="60" y="28" font-size="14" font-weight="800" fill="#3D2A12" text-anchor="middle">品牌</text>
+      <text x="60" y="46" font-size="10" fill="#5C4423" text-anchor="middle" font-style="italic">Brand</text>
+      <line x1="20" y1="55" x2="100" y2="55" stroke="#3D2A12" stroke-width="1" opacity="0.4"/>
+      <text x="60" y="74" font-size="18" font-weight="900" fill="#3D2A12" text-anchor="middle" letter-spacing="2">VISA</text>
+    </g>
+
+    <!-- VISA 4 Pillars (h=55, ✅ y=22/36/48 — bottom of '提供的核心效益' is approx y=51, margin=4 — TIGHT, increase h to 60) -->
+    <g transform="translate(60, 380)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="#004030">品牌四構面 Brand Four Dimensions</text>
+
+      <g transform="translate(0, 15)">
+        <rect width="170" height="60" rx="6" fill="url(#visaGrad)" filter="url(#softShadow)"/>
+        <text x="20" y="28" font-size="22" font-weight="900" fill="#D8C3A5">V</text>
+        <text x="48" y="24" font-size="12" font-weight="700" fill="#FFFFFF">Value</text>
+        <text x="48" y="38" font-size="11" fill="#D8C3A5">價值</text>
+        <text x="48" y="51" font-size="9" fill="#FFFFFF" opacity="0.75">提供的核心效益</text>
+      </g>
+      <g transform="translate(180, 15)">
+        <rect width="170" height="60" rx="6" fill="url(#visaGrad)" filter="url(#softShadow)"/>
+        <text x="20" y="28" font-size="22" font-weight="900" fill="#D8C3A5">I</text>
+        <text x="48" y="24" font-size="12" font-weight="700" fill="#FFFFFF">Identifying</text>
+        <text x="48" y="38" font-size="11" fill="#D8C3A5">識別</text>
+        <text x="48" y="51" font-size="9" fill="#FFFFFF" opacity="0.75">視覺辨認度</text>
+      </g>
+      <g transform="translate(360, 15)">
+        <rect width="170" height="60" rx="6" fill="url(#visaGrad)" filter="url(#softShadow)"/>
+        <text x="20" y="28" font-size="22" font-weight="900" fill="#D8C3A5">S</text>
+        <text x="48" y="24" font-size="12" font-weight="700" fill="#FFFFFF">Signaling</text>
+        <text x="48" y="38" font-size="11" fill="#D8C3A5">訊號</text>
+        <text x="48" y="51" font-size="9" fill="#FFFFFF" opacity="0.75">傳遞地位 / 品味</text>
+      </g>
+      <g transform="translate(540, 15)">
+        <rect width="170" height="60" rx="6" fill="url(#visaGrad)" filter="url(#softShadow)"/>
+        <text x="20" y="28" font-size="22" font-weight="900" fill="#D8C3A5">A</text>
+        <text x="48" y="24" font-size="12" font-weight="700" fill="#FFFFFF">Affiliation</text>
+        <text x="48" y="38" font-size="11" fill="#D8C3A5">歸屬</text>
+        <text x="48" y="51" font-size="9" fill="#FFFFFF" opacity="0.75">社群認同感</text>
+      </g>
+    </g>
+
+    <!-- Insight callout -->
+    <g transform="translate(60, 480)">
+      <rect width="680" height="40" rx="4" fill="#004030" opacity="0.06"/>
+      <rect width="4" height="40" fill="#004030"/>
+      <text x="16" y="16" font-size="10" font-weight="700" fill="#004030" letter-spacing="0.5">INSIGHT</text>
+      <text x="16" y="32" font-size="11" fill="#333">把「早安圖」當成 TSMC 級的品牌資產來經營 — 一致風格 × 固定主角 × 高頻曝光 = VISA 級識別力</text>
+    </g>
+  </g>
+
+  <line x1="40" y1="555" x2="760" y2="555" stroke="#D8C3A5" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 2: SIX MODULES (y: 575–1330) — All cards re-fitted             -->
+  <!-- =================================================================== -->
+  <g id="section-modules" class="section interactive">
+    <rect x="40" y="585" width="6" height="30" fill="#004030"/>
+    <text x="56" y="607" font-size="18" font-weight="800" fill="#004030">產品功能六大模組</text>
+    <text x="56" y="625" font-size="11" fill="#666" font-style="italic" letter-spacing="0.5">Six Product Modules</text>
+
+    <!-- Module 1 (h=120 → 138, last bullet was overflowing) -->
+    <g transform="translate(60, 645)">
+      <rect width="680" height="138" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="36" r="22" fill="#004030"/>
+      <text x="36" y="42" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">1</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">自訂宣傳圖</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Custom Promotional Graphics</text>
+      <g transform="translate(74, 64)">
+        <circle cx="3" cy="6" r="2" fill="#C9A24A"/>
+        <text x="12" y="9" font-size="10.5" fill="#333">圖庫 →「必須有感」(預設) / 不必多但精</text>
+        <circle cx="3" cy="22" r="2" fill="#C9A24A"/>
+        <text x="12" y="25" font-size="10.5" fill="#333">政績懶人包：可改成「文疊圖」/「文繞圖」(目前只看到圖文分開)</text>
+        <circle cx="3" cy="38" r="2" fill="#C9A24A"/>
+        <text x="12" y="41" font-size="10.5" fill="#333">缺「工程師版本」?</text>
+        <circle cx="3" cy="54" r="2" fill="#C9A24A"/>
+        <text x="12" y="57" font-size="10.5" fill="#333">30 張圖、2 倍容量(尊榮感)</text>
+      </g>
+    </g>
+
+    <!-- Module 2 (h=160 unchanged, was OK) -->
+    <g transform="translate(60, 798)">
+      <rect width="680" height="160" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="36" r="22" fill="#004030"/>
+      <text x="36" y="42" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">2</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">簡報範例樣板</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Presentation Templates — Visit Workflow Kit</text>
+
+      <g transform="translate(74, 70)">
+        <!-- a (x=0-130, w=130) -->
+        <rect x="0" y="0" width="130" height="76" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1.2"/>
+        <circle cx="14" cy="14" r="9" fill="#004030"/>
+        <text x="14" y="18" font-size="10" font-weight="800" fill="#D8C3A5" text-anchor="middle">a</text>
+        <text x="28" y="18" font-size="10" font-weight="700" fill="#004030">設計素材</text>
+        <text x="8" y="38" font-size="9.5" fill="#333">我作的 SVG 圖</text>
+        <text x="8" y="52" font-size="9.5" fill="#333">+ 妳作的海報</text>
+        <text x="8" y="66" font-size="8.5" fill="#888" font-style="italic">SVG + Poster</text>
+
+        <line x1="130" y1="38" x2="142" y2="38" stroke="#004030" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+        <!-- b (x=143-273, w=130) -->
+        <rect x="143" y="0" width="130" height="76" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1.2"/>
+        <circle cx="157" cy="14" r="9" fill="#004030"/>
+        <text x="157" y="18" font-size="10" font-weight="800" fill="#D8C3A5" text-anchor="middle">b</text>
+        <text x="171" y="18" font-size="10" font-weight="700" fill="#004030">破冰接觸</text>
+        <text x="151" y="38" font-size="9.5" fill="#333">LINE 聯繫</text>
+        <text x="151" y="52" font-size="9.5" fill="#333">5 分鐘</text>
+        <text x="151" y="66" font-size="8.5" fill="#888" font-style="italic">LINE Outreach</text>
+
+        <line x1="273" y1="38" x2="285" y2="38" stroke="#004030" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+        <!-- c (x=286-416, w=130) -->
+        <rect x="286" y="0" width="130" height="76" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1.2"/>
+        <circle cx="300" cy="14" r="9" fill="#004030"/>
+        <text x="300" y="18" font-size="10" font-weight="800" fill="#D8C3A5" text-anchor="middle">c</text>
+        <text x="314" y="18" font-size="10" font-weight="700" fill="#004030">預約拜訪</text>
+        <text x="294" y="38" font-size="9.5" fill="#333">約客戶</text>
+        <text x="294" y="52" font-size="9.5" fill="#333">拜訪</text>
+        <text x="294" y="66" font-size="8.5" fill="#888" font-style="italic">Schedule Visit</text>
+
+        <line x1="416" y1="38" x2="428" y2="38" stroke="#004030" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+        <!-- d (x=429-552, w=123) — right edge at 552, leaves 14px to outer card right edge -->
+        <rect x="429" y="0" width="123" height="76" rx="6" fill="#FFF8EE" stroke="#C9A24A" stroke-width="1.5"/>
+        <circle cx="443" cy="14" r="9" fill="#004030"/>
+        <text x="443" y="18" font-size="10" font-weight="800" fill="#D8C3A5" text-anchor="middle">d</text>
+        <text x="457" y="18" font-size="10" font-weight="700" fill="#004030">現場深談</text>
+        <text x="437" y="38" font-size="9.5" font-weight="700" fill="#333">現場 1 ~ 2 小時</text>
+        <text x="437" y="52" font-size="8.5" fill="#888" font-style="italic">On-site 1-2 hr</text>
+        <text x="437" y="66" font-size="8.5" fill="#A86420" font-weight="700">→ 進入拜訪 SOP</text>
+      </g>
+    </g>
+
+    <!-- Module 3 (h=68, OK, but extending to 75 for safer margin) -->
+    <g transform="translate(60, 973)">
+      <rect width="680" height="75" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="37" r="22" fill="#004030"/>
+      <text x="36" y="43" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">3</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">社區店家管理</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Community Store Management</text>
+      <rect x="380" y="24" width="280" height="28" rx="4" fill="#FFF4DC"/>
+      <text x="392" y="42" font-size="10.5" fill="#A86420" font-weight="600">替換「商家」用語 — 改為「社區店家」</text>
+    </g>
+
+    <!-- Module 4 (h=84, OK) -->
+    <g transform="translate(60, 1063)">
+      <rect width="680" height="84" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="42" r="22" fill="#004030"/>
+      <text x="36" y="48" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">4</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">早安圖</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Greeting Cards</text>
+      <g transform="translate(74, 60)">
+        <circle cx="3" cy="6" r="2" fill="#C9A24A"/>
+        <text x="12" y="9" font-size="10.5" fill="#333">大頭去背</text>
+        <circle cx="180" cy="6" r="2" fill="#C9A24A"/>
+        <text x="189" y="9" font-size="10.5" fill="#333">上下左右(版面變化)</text>
+      </g>
+    </g>
+
+    <!-- Module 5 (h=120 OK) -->
+    <g transform="translate(60, 1162)">
+      <rect width="680" height="120" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="36" r="22" fill="#004030"/>
+      <text x="36" y="42" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">5</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">需求 = 定價模式 / 客製化</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Requirements: Pricing &amp; Customization</text>
+
+      <g transform="translate(74, 64)">
+        <circle cx="3" cy="6" r="2" fill="#C9A24A"/>
+        <text x="12" y="9" font-size="10.5" fill="#333">分群(後台貼標) — Segmentation by Backend Tagging</text>
+        <circle cx="3" cy="22" r="2" fill="#C9A24A"/>
+        <text x="12" y="25" font-size="10.5" fill="#333">內部通訊 — Internal Messaging</text>
+        <circle cx="3" cy="38" r="2" fill="#C9A24A"/>
+        <text x="12" y="41" font-size="10.5" fill="#333">機器人(AI 客服) — AI Agent</text>
+        <rect x="290" y="32" width="120" height="16" rx="3" fill="#FBE4E4"/>
+        <text x="298" y="43" font-size="9" fill="#9A3A3A" font-weight="600">⚠ 比較不可控</text>
+      </g>
+
+      <rect x="540" y="22" width="120" height="22" rx="11" fill="#004030"/>
+      <text x="600" y="37" font-size="9.5" fill="#D8C3A5" text-anchor="middle" font-weight="600">→ 連動待完成任務</text>
+    </g>
+
+    <!-- Module 6 (h=84 → 92, increase margin under tag pills) -->
+    <g transform="translate(60, 1297)">
+      <rect width="680" height="92" rx="10" fill="url(#cardGrad)" stroke="#004030" stroke-width="1.5" filter="url(#softShadow)"/>
+      <circle cx="36" cy="46" r="22" fill="#004030"/>
+      <text x="36" y="52" font-size="18" font-weight="800" fill="#D8C3A5" text-anchor="middle">6</text>
+      <text x="74" y="32" font-size="15" font-weight="800" fill="#004030">擬人化角色</text>
+      <text x="74" y="48" font-size="10" fill="#888" font-style="italic">Persona Character (Mascot)</text>
+      <g transform="translate(74, 58)">
+        <rect x="0" y="0" width="120" height="22" rx="11" fill="#F4F1EA" stroke="#C9A24A" stroke-width="1"/>
+        <text x="60" y="14" font-size="10" fill="#004030" text-anchor="middle">數位里幹事 ?</text>
+        <rect x="130" y="0" width="100" height="22" rx="11" fill="#F4F1EA" stroke="#C9A24A" stroke-width="1"/>
+        <text x="180" y="14" font-size="10" fill="#004030" text-anchor="middle">小幫手 ?</text>
+        <rect x="240" y="0" width="100" height="22" rx="11" fill="#F4F1EA" stroke="#C9A24A" stroke-width="1"/>
+        <text x="290" y="14" font-size="10" fill="#004030" text-anchor="middle">小秘書 ?</text>
+      </g>
+    </g>
+  </g>
+
+  <line x1="40" y1="1410" x2="760" y2="1410" stroke="#D8C3A5" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 3: PRICING MODEL (y: 1430–1580) — pillar h=46 → 56              -->
+  <!-- =================================================================== -->
+  <g id="section-pricing" class="section interactive">
+    <rect x="40" y="1430" width="6" height="30" fill="#C9A24A"/>
+    <text x="56" y="1452" font-size="18" font-weight="800" fill="#004030">中段補充：定價模式</text>
+    <text x="56" y="1470" font-size="11" fill="#666" font-style="italic" letter-spacing="0.5">Pricing Model — Bridge</text>
+
+    <g transform="translate(60, 1485)">
+      <rect width="680" height="90" rx="10" fill="#FFF4DC" stroke="#C9A24A" stroke-width="1.5" filter="url(#softShadow)"/>
+
+      <g transform="translate(20, 17)">
+        <!-- Pillar 1 (h=46 → 56) -->
+        <rect x="0" y="0" width="205" height="56" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1"/>
+        <text x="10" y="18" font-size="11" font-weight="700" fill="#004030">LINE@ 官帳加入</text>
+        <text x="10" y="33" font-size="9.5" fill="#666">→ 再確認 (關鍵字)</text>
+        <text x="10" y="47" font-size="8" fill="#888" font-style="italic">Onboarding via Keywords</text>
+
+        <rect x="215" y="0" width="205" height="56" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1"/>
+        <text x="225" y="18" font-size="11" font-weight="700" fill="#004030">額度 → 里民數</text>
+        <text x="225" y="33" font-size="9.5" fill="#666">加好友 × 1,000 為一單位</text>
+        <text x="225" y="47" font-size="8" fill="#888" font-style="italic">Quota by Resident Count</text>
+
+        <rect x="430" y="0" width="205" height="56" rx="6" fill="#FFFFFF" stroke="#C9A24A" stroke-width="1"/>
+        <text x="440" y="18" font-size="11" font-weight="700" fill="#004030">客製化</text>
+        <text x="440" y="33" font-size="9.5" fill="#666">依需求加價</text>
+        <text x="440" y="47" font-size="8" fill="#888" font-style="italic">Customization Tier</text>
+      </g>
+    </g>
+  </g>
+
+  <line x1="40" y1="1605" x2="760" y2="1605" stroke="#D8C3A5" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 4: BACKEND SETUP (y: 1625–1880)                              -->
+  <!-- =================================================================== -->
+  <g id="section-backend" class="section interactive">
+    <rect x="40" y="1625" width="6" height="30" fill="#1E5F7A"/>
+    <text x="56" y="1647" font-size="18" font-weight="800" fill="#1E5F7A">里長通待完成任務</text>
+    <text x="56" y="1665" font-size="11" fill="#666" font-style="italic" letter-spacing="0.5">Lichangton Pending Tasks — 4 Items</text>
+
+    <g transform="translate(60, 1690)">
+      <!-- Step 1 -->
+      <g>
+        <rect x="0" y="0" width="160" height="155" rx="8" fill="url(#backendGrad)" filter="url(#softShadow)"/>
+        <circle cx="22" cy="22" r="14" fill="#FFFFFF"/>
+        <text x="22" y="27" font-size="13" font-weight="900" fill="#1E5F7A" text-anchor="middle">1</text>
+        <text x="80" y="50" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">定價模式</text>
+        <text x="80" y="65" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Pricing Model</text>
+        <line x1="20" y1="78" x2="140" y2="78" stroke="#A8D4E5" stroke-width="0.5" opacity="0.5"/>
+        <text x="80" y="96" font-size="10" fill="#FFFFFF" text-anchor="middle">vs. 成本結構</text>
+        <text x="80" y="110" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">vs. Cost Structure</text>
+        <rect x="14" y="125" width="132" height="20" rx="10" fill="#D8C3A5"/>
+        <text x="80" y="139" font-size="9" font-weight="700" fill="#1E5F7A" text-anchor="middle">⚙ ESTIMATE</text>
+      </g>
+      <line x1="165" y1="77" x2="180" y2="77" stroke="#1E5F7A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <g transform="translate(180, 0)">
+        <rect x="0" y="0" width="160" height="155" rx="8" fill="url(#backendGrad)" filter="url(#softShadow)"/>
+        <circle cx="22" cy="22" r="14" fill="#FFFFFF"/>
+        <text x="22" y="27" font-size="13" font-weight="900" fill="#1E5F7A" text-anchor="middle">2</text>
+        <text x="80" y="50" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">政治人物清單</text>
+        <text x="80" y="65" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Politician Roster</text>
+        <line x1="20" y1="78" x2="140" y2="78" stroke="#A8D4E5" stroke-width="0.5" opacity="0.5"/>
+        <text x="80" y="96" font-size="10" fill="#FFFFFF" text-anchor="middle">資料庫建檔</text>
+        <text x="80" y="110" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Database Build</text>
+        <rect x="14" y="125" width="132" height="20" rx="10" fill="#D8C3A5"/>
+        <text x="80" y="139" font-size="9" font-weight="700" fill="#1E5F7A" text-anchor="middle">✓ CHECK</text>
+      </g>
+      <line x1="345" y1="77" x2="360" y2="77" stroke="#1E5F7A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <g transform="translate(360, 0)">
+        <rect x="0" y="0" width="160" height="155" rx="8" fill="url(#backendGrad)" filter="url(#softShadow)"/>
+        <circle cx="22" cy="22" r="14" fill="#FFFFFF"/>
+        <text x="22" y="27" font-size="13" font-weight="900" fill="#1E5F7A" text-anchor="middle">3</text>
+        <text x="80" y="50" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">安裝</text>
+        <text x="80" y="65" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Installation</text>
+        <line x1="20" y1="78" x2="140" y2="78" stroke="#A8D4E5" stroke-width="0.5" opacity="0.5"/>
+        <text x="80" y="96" font-size="10" fill="#FFFFFF" text-anchor="middle">武器組合 / 試看看</text>
+        <text x="80" y="110" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Weapon Bundle</text>
+        <rect x="14" y="125" width="132" height="20" rx="10" fill="#D8C3A5"/>
+        <text x="80" y="139" font-size="9" font-weight="700" fill="#1E5F7A" text-anchor="middle">⚔ PREPARATION</text>
+      </g>
+      <line x1="525" y1="77" x2="540" y2="77" stroke="#1E5F7A" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+      <g transform="translate(540, 0)">
+        <rect x="0" y="0" width="140" height="155" rx="8" fill="url(#backendGrad)" filter="url(#softShadow)"/>
+        <circle cx="22" cy="22" r="14" fill="#FFFFFF"/>
+        <text x="22" y="27" font-size="13" font-weight="900" fill="#1E5F7A" text-anchor="middle">4</text>
+        <text x="70" y="50" font-size="13" font-weight="800" fill="#FFFFFF" text-anchor="middle">預設競爭</text>
+        <text x="70" y="65" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Anti-Competition</text>
+        <line x1="14" y1="78" x2="126" y2="78" stroke="#A8D4E5" stroke-width="0.5" opacity="0.5"/>
+        <text x="70" y="96" font-size="10" fill="#FFFFFF" text-anchor="middle">= 模仿 / 替代</text>
+        <text x="70" y="110" font-size="9" fill="#A8D4E5" text-anchor="middle" font-style="italic">Imitation / Substitute</text>
+        <rect x="9" y="125" width="122" height="20" rx="10" fill="#D8C3A5"/>
+        <text x="70" y="139" font-size="9" font-weight="700" fill="#1E5F7A" text-anchor="middle">🛡 建立障礙</text>
+      </g>
+    </g>
+  </g>
+
+  <line x1="40" y1="1900" x2="760" y2="1900" stroke="#D8C3A5" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 5: VISIT SOP (y: 1920–2310) — All cards extended                -->
+  <!-- =================================================================== -->
+  <g id="section-visit" class="section interactive">
+    <rect x="40" y="1920" width="6" height="30" fill="#C97B2E"/>
+    <text x="56" y="1942" font-size="18" font-weight="800" fill="#A86420">拜訪 SOP — 焦點訪談流程</text>
+    <text x="56" y="1960" font-size="11" fill="#666" font-style="italic" letter-spacing="0.5">Visit Workflow — Focus Interview Method</text>
+
+    <!-- Step 1 (h=60 → 70) -->
+    <g transform="translate(60, 1985)">
+      <rect width="680" height="70" rx="8" fill="url(#cardGrad)" stroke="#C97B2E" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect width="50" height="70" rx="8" fill="url(#visitGrad)"/>
+      <text x="25" y="44" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="64" y="26" font-size="13" font-weight="800" fill="#A86420">先不設定他一定要接受里長通</text>
+      <text x="64" y="44" font-size="11" fill="#333">→ 焦點訪談 first</text>
+      <text x="64" y="60" font-size="9" fill="#888" font-style="italic">Focus Interview First — drop the sales mindset</text>
+    </g>
+    <line x1="400" y1="2058" x2="400" y2="2072" stroke="#C97B2E" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <!-- Step 2 (h=120 → 132) -->
+    <g transform="translate(60, 2078)">
+      <rect width="680" height="132" rx="8" fill="url(#cardGrad)" stroke="#C97B2E" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect width="50" height="132" rx="8" fill="url(#visitGrad)"/>
+      <text x="25" y="74" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">2</text>
+
+      <text x="64" y="22" font-size="13" font-weight="800" fill="#A86420">觀察他、理解他</text>
+      <text x="64" y="38" font-size="9" fill="#888" font-style="italic">Observe &amp; Empathize</text>
+
+      <g transform="translate(64, 50)">
+        <rect x="0" y="0" width="100" height="28" rx="14" fill="#A86420"/>
+        <text x="50" y="13" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">JTBD</text>
+        <text x="50" y="23" font-size="8" fill="#FCE4C8" text-anchor="middle">Jobs to be Done</text>
+        <line x1="100" y1="14" x2="116" y2="14" stroke="#A86420" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+        <rect x="119" y="0" width="100" height="28" rx="14" fill="#B97328"/>
+        <text x="169" y="13" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">Persona</text>
+        <text x="169" y="23" font-size="8" fill="#FCE4C8" text-anchor="middle">人物誌</text>
+        <line x1="219" y1="14" x2="235" y2="14" stroke="#A86420" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+        <rect x="238" y="0" width="160" height="28" rx="14" fill="#C97B2E"/>
+        <text x="318" y="13" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">痛點 Pains / 爽點 Gains</text>
+        <text x="318" y="23" font-size="8" fill="#FCE4C8" text-anchor="middle">Pain Points / Pleasure Points</text>
+        <line x1="398" y1="14" x2="414" y2="14" stroke="#A86420" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+        <rect x="417" y="0" width="120" height="28" rx="14" fill="#D88B36"/>
+        <text x="477" y="13" font-size="10" font-weight="800" fill="#FFFFFF" text-anchor="middle">使用者旅程</text>
+        <text x="477" y="23" font-size="8" fill="#FCE4C8" text-anchor="middle">User Journey</text>
+      </g>
+
+      <text x="64" y="104" font-size="10" fill="#666" font-style="italic">↳ 不是賣產品 — 是先建立完整的客戶理解模型</text>
+      <text x="64" y="119" font-size="9" fill="#888" font-style="italic">Build a complete customer understanding model before pitching</text>
+    </g>
+    <line x1="400" y1="2213" x2="400" y2="2227" stroke="#C97B2E" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <!-- Step 3 (h=60 → 70) -->
+    <g transform="translate(60, 2233)">
+      <rect width="680" height="70" rx="8" fill="url(#cardGrad)" stroke="#C97B2E" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect width="50" height="70" rx="8" fill="url(#visitGrad)"/>
+      <text x="25" y="44" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="64" y="26" font-size="13" font-weight="800" fill="#A86420">趁虛而上(重點介紹)</text>
+      <text x="64" y="44" font-size="10.5" fill="#333">→ 簡單、可靠 / 塑造印象 (里長通 / 里民通)</text>
+      <text x="64" y="60" font-size="9" fill="#888" font-style="italic">Strike when the timing is right — Simple, Reliable, Memorable</text>
+    </g>
+    <line x1="400" y1="2306" x2="400" y2="2320" stroke="#C97B2E" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <!-- Step 4 (h=60 → 70) -->
+    <g transform="translate(60, 2326)">
+      <rect width="680" height="70" rx="8" fill="url(#cardGrad)" stroke="#C97B2E" stroke-width="1.5" filter="url(#softShadow)"/>
+      <rect width="50" height="70" rx="8" fill="url(#visitGrad)"/>
+      <text x="25" y="44" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="64" y="26" font-size="13" font-weight="800" fill="#A86420">建立後續關係</text>
+      <text x="64" y="44" font-size="10.5" fill="#333">→ 二度拜訪 (Second Visit)</text>
+      <text x="64" y="60" font-size="9" fill="#888" font-style="italic">Build long-term relationship — Loop back for follow-up</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 6: PRODUCT TIE-IN (y: 2415–2480)                              -->
+  <!-- =================================================================== -->
+  <g id="section-tiein" class="section interactive">
+    <line x1="40" y1="2420" x2="760" y2="2420" stroke="#004030" stroke-width="2"/>
+
+    <g transform="translate(60, 2430)">
+      <rect x="0" y="0" width="320" height="40" rx="6" fill="url(#headerGrad)"/>
+      <text x="160" y="18" font-size="13" font-weight="800" fill="#D8C3A5" text-anchor="middle">里長通</text>
+      <text x="160" y="33" font-size="9" fill="#FFFFFF" text-anchor="middle" font-style="italic">Lichangton — Backend / B2C-Lite</text>
+
+      <text x="340" y="26" font-size="14" fill="#004030" text-anchor="middle" font-weight="800">⇆</text>
+
+      <rect x="360" y="0" width="320" height="40" rx="6" fill="url(#goldGrad)"/>
+      <text x="520" y="18" font-size="13" font-weight="800" fill="#3D2A12" text-anchor="middle">里民通</text>
+      <text x="520" y="33" font-size="9" fill="#5C4423" text-anchor="middle" font-style="italic">Liminton — Frontend / Resident-facing</text>
+    </g>
+  </g>
+
+  <text x="400" y="2472" font-size="8" fill="#999" text-anchor="middle" letter-spacing="1">
+    Prepared by Prof. Shihmin Lo  ·  NCNU IBS  ·  EMI Strategic Workshop Notes
+  </text>
+</svg>
+`;
+document.getElementById('svgHost').innerHTML = SVG_RAW;
+
+// ============ INTERACTIVITY ============
+const svgHost = document.getElementById('svgHost');
+const svgEl = svgHost.querySelector('svg');
+const detailPanel = document.getElementById('detailPanel');
+const detailEyebrow = document.getElementById('detailEyebrow');
+const detailTitle = document.getElementById('detailTitle');
+const detailSubtitle = document.getElementById('detailSubtitle');
+const detailBody = document.getElementById('detailBody');
+
+// Make sections respond to hover
+function makeInteractive() {
+  // Add hover class to section groups so CSS transitions work
+  svgEl.querySelectorAll('.section').forEach(g => {
+    // wrap each section's main rects to be hoverable
+    g.classList.add('hover-target');
+    g.style.cursor = 'pointer';
+  });
+
+  // Section click → open detail
+  svgEl.querySelectorAll('.section').forEach(g => {
+    g.addEventListener('click', (e) => {
+      const id = g.id;
+      if (DETAILS[id]) openDetail(id);
+    });
+  });
+
+  // Module click via SVG coordinates
+  // Convert click point to SVG coords using getBoundingClientRect
+  svgEl.addEventListener('click', (e) => {
+    if (e.target.closest('.section')) {
+      // Section click already handled, but check for module precedence
+      const pt = svgEl.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const cursor = pt.matrixTransform(svgEl.getScreenCTM().inverse());
+
+      // Check if click is in any module region
+      for (const m of MODULE_REGIONS) {
+        if (cursor.x >= m.x1 && cursor.x <= m.x2 &&
+            cursor.y >= m.y1 && cursor.y <= m.y2) {
+          e.stopPropagation();
+          openDetail(m.id);
+          return;
+        }
+      }
+    }
+  });
+}
+
+function openDetail(id) {
+  const d = DETAILS[id];
+  if (!d) return;
+  detailEyebrow.textContent = d.eyebrow;
+  detailTitle.innerHTML = d.title;
+  detailSubtitle.innerHTML = d.subtitle;
+  detailBody.innerHTML = d.html;
+  detailPanel.classList.add('open');
+
+  // Focus mode highlight matching section
+  if (svgHost.classList.contains('has-focus')) {
+    svgEl.querySelectorAll('.section').forEach(s => s.classList.remove('focused'));
+    let focusId = id;
+    if (id.startsWith('mod-')) focusId = 'section-modules';
+    const target = svgEl.querySelector('#' + focusId);
+    if (target) target.classList.add('focused');
+  }
+}
+
+function closeDetail() {
+  detailPanel.classList.remove('open');
+}
+
+document.getElementById('detailClose').addEventListener('click', closeDetail);
+
+// ============ NAV LINKS — scroll to section ============
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    const targetId = link.dataset.target;
+    const target = svgEl.querySelector('#' + targetId);
+    if (target) {
+      const bbox = target.getBoundingClientRect();
+      window.scrollTo({
+        top: window.scrollY + bbox.top - 100,
+        behavior: 'smooth'
+      });
+      openDetail(targetId);
+    }
+  });
+});
+
+// Highlight active nav based on scroll position
+function updateActiveNav() {
+  const sections = ['section-positioning', 'section-modules', 'section-pricing',
+                    'section-backend', 'section-visit', 'section-tiein'];
+  let activeId = sections[0];
+  for (const sid of sections) {
+    const el = svgEl.querySelector('#' + sid);
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.4) {
+        activeId = sid;
+      }
+    }
+  }
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.dataset.target === activeId);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+// ============ TOOLBAR ACTIONS ============
+document.getElementById('btnTop').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const keyHint = document.getElementById('keyHint');
+let hintTimer;
+document.getElementById('btnHelp').addEventListener('click', () => {
+  keyHint.classList.add('show');
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => keyHint.classList.remove('show'), 3500);
+});
+
+// Print
+document.getElementById('btn-print').addEventListener('click', () => {
+  window.print();
+});
+
+// Focus mode toggle
+const btnFocus = document.getElementById('btn-toggle-focus');
+btnFocus.addEventListener('click', () => {
+  svgHost.classList.toggle('has-focus');
+  if (svgHost.classList.contains('has-focus')) {
+    btnFocus.textContent = '退出聚焦';
+    btnFocus.style.background = 'var(--gold)';
+    btnFocus.style.color = 'var(--green-deep)';
+  } else {
+    btnFocus.textContent = '聚焦模式';
+    btnFocus.style.background = '';
+    btnFocus.style.color = '';
+    svgEl.querySelectorAll('.section').forEach(s => s.classList.remove('focused'));
+  }
+});
+
+// ============ KEYBOARD SHORTCUTS ============
+const sectionOrder = ['section-positioning', 'section-modules', 'section-pricing',
+                      'section-backend', 'section-visit', 'section-tiein'];
+let currentSectionIdx = 0;
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+  if (e.key === 'Escape') {
+    closeDetail();
+  } else if (e.key === 'ArrowDown' || e.key === 'j') {
+    e.preventDefault();
+    currentSectionIdx = Math.min(currentSectionIdx + 1, sectionOrder.length - 1);
+    scrollToSection(sectionOrder[currentSectionIdx]);
+  } else if (e.key === 'ArrowUp' || e.key === 'k') {
+    e.preventDefault();
+    currentSectionIdx = Math.max(currentSectionIdx - 1, 0);
+    scrollToSection(sectionOrder[currentSectionIdx]);
+  } else if (e.key === 'f' || e.key === 'F') {
+    btnFocus.click();
+  } else if (e.key === '?') {
+    document.getElementById('btnHelp').click();
+  }
+});
+
+function scrollToSection(id) {
+  const target = svgEl.querySelector('#' + id);
+  if (target) {
+    const bbox = target.getBoundingClientRect();
+    window.scrollTo({
+      top: window.scrollY + bbox.top - 100,
+      behavior: 'smooth'
+    });
+  }
+}
+
+// ============ INIT ============
+makeInteractive();
+updateActiveNav();
+
+// Show hint on first load
+setTimeout(() => {
+  keyHint.classList.add('show');
+  setTimeout(() => keyHint.classList.remove('show'), 4000);
+}, 1500);
+
+</script>
+
+</body>
+</html>
